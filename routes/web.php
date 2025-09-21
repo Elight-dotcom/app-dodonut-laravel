@@ -1,11 +1,25 @@
 <?php
 
-use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('admin/dashboard');
+Route::get('/admin', function () {
+    return view('admin.dashboard');
 })->name('admin.index');
 
-Route::get('/admin/products', [ProductsController::class, 'index'])->name('admin.products');
-Route::post('/admin/products/create', [ProductsController::class, 'create'])->name('admin.products.create');
+// Product Route
+Route::get('/admin/product', [ProductController::class, 'index'])->name('admin.product');
+Route::get('/admin/product/create', [ProductController::class, 'create'])->name('admin.product.create');
+Route::post('/admin/product/store', [ProductController::class, 'store'])->name('admin.product.store');
+Route::get('/admin/product/{id}/edit', [ProductController::class, 'edit'])->name('admin.product.edit');
+Route::put('/admin/product/{id}', [ProductController::class, 'update'])->name('admin.product.update');
+Route::delete('/admin/product/{id}', [ProductController::class, 'destroy'])->name('admin.product.destroy');
+
+// Category Route
+Route::get('/admin/category', [CategoryController::class, 'index'])->name('admin.category');
+Route::get('/admin/category/create', [CategoryController::class, 'create'])->name('admin.category.create');
+Route::post('/admin/category/store', [CategoryController::class, 'store'])->name('admin.category.store');
+Route::get('/admin/category/{id}/edit', [CategoryController::class, 'edit'])->name('admin.category.edit');
+Route::put('/admin/category/{id}', [CategoryController::class, 'update'])->name('admin.category.update');
+Route::delete('/admin/category/{id}', [CategoryController::class, 'destroy'])->name('admin.category.destroy');
