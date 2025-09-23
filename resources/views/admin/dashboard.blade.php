@@ -1,4 +1,4 @@
-@extends('admin.index')
+@extends('admin.nav')
 @section('content')
 <div>
     <h1>Dashboard</h1>
