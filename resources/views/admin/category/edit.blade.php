@@ -10,7 +10,7 @@
             <label for="name" class="block text-sm font-medium text-black mb-2">Name</label>
             <input type="text" oninput="categoryPreviewUpdate()" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary @error('name') is-invalid @enderror" id="name-category" name="name" value="{{ old('name', $category->name) }}">
             @error('name')
-            <div class="text-red-100">{{ $message }}</div>
+            <div class="text-red-500">{{ $message }}</div>
             @enderror
         </div>
 
@@ -19,7 +19,7 @@
             <label for="colour" class="block text-sm font-medium text-black mb-2">Colour</label>
             <input type="text" oninput="categoryPreviewUpdate()" placeholder="#FFFFFF" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary @error('price') is-invalid @enderror" id="colour-category" name="colour" value="{{ old('price', $category->colour) }} ">
             @error('colour')
-            <div class="text-red-100">{{ $message }}</div>
+            <div class="text-red-500">{{ $message }}</div>
             @enderror
         </div>
 
